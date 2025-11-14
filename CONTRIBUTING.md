@@ -26,7 +26,7 @@ This project adheres to a code of conduct that all contributors are expected to 
 
 ### Prerequisites
 
-- Go 1.21 or higher
+- Go 1.22 or higher
 - Git
 - A GitHub account
 
