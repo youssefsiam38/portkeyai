@@ -178,7 +178,7 @@ func (c *Client) applyRequestOptions(req *http.Request, opts *RequestOptions) {
 	}
 }
 
-// executeWithRetry executes the request with retry logic.
+//nolint:gocyclo // Retry logic requires complex control flow for proper error handling
 func (c *Client) executeWithRetry(ctx context.Context, req *http.Request) (*http.Response, error) {
 	var lastErr error
 

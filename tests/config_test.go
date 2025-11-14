@@ -50,9 +50,9 @@ func TestConfigWithDefaultRetry(t *testing.T) {
 
 func TestConfigWithStrategies(t *testing.T) {
 	tests := []struct {
-		name           string
-		configFunc     func() *portkeyai.ConfigBuilder
-		expectedMode   string
+		name         string
+		configFunc   func() *portkeyai.ConfigBuilder
+		expectedMode string
 	}{
 		{
 			name: "fallback strategy",

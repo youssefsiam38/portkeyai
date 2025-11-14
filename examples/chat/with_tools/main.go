@@ -45,7 +45,7 @@ func main() {
 	}
 
 	// Create a chat completion request with tools
-	req := portkeyai.ChatCompletionRequest{
+	req := &portkeyai.ChatCompletionRequest{
 		Model: "gpt-4",
 		Messages: []portkeyai.ChatCompletionMessage{
 			portkeyai.NewUserMessage("What's the weather like in San Francisco?"),
@@ -75,7 +75,7 @@ func main() {
 			// Example of sending tool result back:
 			toolResult := `{"temperature": 22, "unit": "celsius", "description": "Sunny"}`
 
-			followUpReq := portkeyai.ChatCompletionRequest{
+			followUpReq := &portkeyai.ChatCompletionRequest{
 				Model: "gpt-4",
 				Messages: []portkeyai.ChatCompletionMessage{
 					portkeyai.NewUserMessage("What's the weather like in San Francisco?"),

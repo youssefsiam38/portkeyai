@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// calculateBackoff calculates the backoff duration using exponential backoff with jitter.
+//nolint:mnd // Exponential backoff constants are intentional
 func calculateBackoff(attempt int, baseDelay, maxDelay int64) time.Duration {
 	// Exponential backoff: baseDelay * 2^attempt
 	backoff := float64(baseDelay) * math.Pow(2, float64(attempt))

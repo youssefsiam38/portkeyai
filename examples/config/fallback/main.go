@@ -86,7 +86,7 @@ func main() {
 			WithModelOverride("gemini-pro").
 			Build())
 
-	configJSON, err := advancedConfig.Build()
+	configJSON, err = advancedConfig.Build()
 	if err != nil {
 		log.Fatalf("Failed to build advanced config: %v", err)
 	}

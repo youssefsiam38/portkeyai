@@ -12,7 +12,7 @@ func main() {
 	fmt.Println("Example 1: Basic retry configuration")
 
 	basicRetryConfig := portkeyai.NewRetryConfig(
-		5,                          // 5 retry attempts
+		5,                         // 5 retry attempts
 		[]int{429, 500, 502, 503}, // Retry on these status codes
 	)
 

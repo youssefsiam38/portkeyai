@@ -15,7 +15,7 @@ type ChatService struct {
 
 // Create sends a chat completion request and returns the response.
 // For streaming requests, use CreateStream instead.
-func (s *ChatService) Create(ctx context.Context, req ChatCompletionRequest, opts *RequestOptions) (*ChatCompletionResponse, error) {
+func (s *ChatService) Create(ctx context.Context, req *ChatCompletionRequest, opts *RequestOptions) (*ChatCompletionResponse, error) {
 	if req.Stream {
 		return nil, &ValidationError{
 			Field:   "Stream",
@@ -24,7 +24,7 @@ func (s *ChatService) Create(ctx context.Context, req ChatCompletionRequest, opt
 	}
 
 	// Validate required fields
-	if err := validateChatRequest(&req); err != nil {
+	if err := validateChatRequest(req); err != nil {
 		return nil, err
 	}
 
@@ -49,12 +49,12 @@ func (s *ChatService) Create(ctx context.Context, req ChatCompletionRequest, opt
 
 // CreateStream sends a streaming chat completion request and returns a stream.
 // The stream must be closed when done.
-func (s *ChatService) CreateStream(ctx context.Context, req ChatCompletionRequest, opts *RequestOptions) (*ChatCompletionStream, error) {
+func (s *ChatService) CreateStream(ctx context.Context, req *ChatCompletionRequest, opts *RequestOptions) (*ChatCompletionStream, error) {
 	// Force streaming
 	req.Stream = true
 
 	// Validate required fields
-	if err := validateChatRequest(&req); err != nil {
+	if err := validateChatRequest(req); err != nil {
 		return nil, err
 	}
 
@@ -95,8 +95,8 @@ func validateChatRequest(req *ChatCompletionRequest) error {
 // Helper functions for building chat requests
 
 // NewChatCompletionRequest creates a new chat completion request with the given model and messages.
-func NewChatCompletionRequest(model string, messages ...ChatCompletionMessage) ChatCompletionRequest {
-	return ChatCompletionRequest{
+func NewChatCompletionRequest(model string, messages ...ChatCompletionMessage) *ChatCompletionRequest {
+	return &ChatCompletionRequest{
 		Model:    model,
 		Messages: messages,
 	}

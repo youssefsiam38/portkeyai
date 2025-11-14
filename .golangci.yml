@@ -7,7 +7,10 @@ linters-settings:
     lines: 100
     statements: 50
   gci:
-    local-prefixes: github.com/youssefsiam38/portkeyai
+    sections:
+      - standard
+      - default
+      - prefix(github.com/youssefsiam38/portkeyai)
   goconst:
     min-len: 2
     min-occurrences: 2
@@ -25,7 +28,7 @@ linters-settings:
     min-complexity: 15
   goimports:
     local-prefixes: github.com/youssefsiam38/portkeyai
-  gomnd:
+  mnd:
     settings:
       mnd:
         checks:
@@ -34,7 +37,8 @@ linters-settings:
           - condition
           - return
   govet:
-    check-shadowing: true
+    enable:
+      - shadow
   lll:
     line-length: 140
   misspell:
@@ -52,7 +56,7 @@ linters:
     - dogsled
     - dupl
     - errcheck
-    - exportloopref
+    - copyloopvar
     - exhaustive
     - funlen
     - gochecknoinits
@@ -61,7 +65,7 @@ linters:
     - gocyclo
     - gofmt
     - goimports
-    - gomnd
+    - mnd
     - goprintffuncname
     - gosec
     - gosimple
@@ -84,12 +88,12 @@ issues:
   exclude-rules:
     - path: _test\.go
       linters:
-        - gomnd
+        - mnd
         - funlen
         - gocyclo
     - path: examples/
       linters:
-        - gomnd
+        - mnd
         - errcheck
     - linters:
         - stylecheck

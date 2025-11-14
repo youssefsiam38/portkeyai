@@ -569,14 +569,20 @@ client, err := portkeyai.NewClient(
 
 Comprehensive examples are available in the `/examples` directory:
 
-- [`examples/chat/basic.go`](examples/chat/basic.go) - Basic chat completion
-- [`examples/chat/streaming.go`](examples/chat/streaming.go) - Streaming responses
-- [`examples/chat/with_tools.go`](examples/chat/with_tools.go) - Function calling
-- [`examples/embeddings/basic.go`](examples/embeddings/basic.go) - Text embeddings
-- [`examples/config/fallback.go`](examples/config/fallback.go) - Fallback configuration
-- [`examples/config/loadbalance.go`](examples/config/loadbalance.go) - Load balancing
-- [`examples/config/retry.go`](examples/config/retry.go) - Retry strategies
-- [`examples/advanced/custom_headers.go`](examples/advanced/custom_headers.go) - Tracing & metadata
+- [`examples/chat/basic`](examples/chat/basic) - Basic chat completion
+- [`examples/chat/streaming`](examples/chat/streaming) - Streaming responses
+- [`examples/chat/with_tools`](examples/chat/with_tools) - Function calling
+- [`examples/embeddings/basic_example`](examples/embeddings/basic_example) - Text embeddings
+- [`examples/config/fallback`](examples/config/fallback) - Fallback configuration
+- [`examples/config/loadbalance`](examples/config/loadbalance) - Load balancing
+- [`examples/config/retry`](examples/config/retry) - Retry strategies
+- [`examples/advanced/custom_headers`](examples/advanced/custom_headers) - Tracing & metadata
+
+Run examples with:
+```bash
+go run examples/chat/basic/main.go
+go run examples/chat/streaming/main.go
+```
 
 ## Testing
 

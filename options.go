@@ -72,6 +72,7 @@ func (o *ClientOptions) applyDefaults() {
 	}
 
 	if o.HTTPClient == nil {
+		//nolint:mnd // Standard HTTP transport configuration values
 		o.HTTPClient = &http.Client{
 			// No timeout by default to support long-running streaming requests
 			Timeout: 0,
@@ -155,9 +156,9 @@ func WithHTTPClient(client *http.Client) ClientOption {
 }
 
 // WithMaxRetries sets the maximum number of retry attempts.
-func WithMaxRetries(max int) ClientOption {
+func WithMaxRetries(maxRetries int) ClientOption {
 	return func(o *ClientOptions) {
-		o.MaxRetries = max
+		o.MaxRetries = maxRetries
 	}
 }
 

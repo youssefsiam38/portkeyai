@@ -14,8 +14,8 @@ type Config struct {
 
 // RetryConfig configures retry behavior.
 type RetryConfig struct {
-	Attempts       int   `json:"attempts"`
-	OnStatusCodes  []int `json:"on_status_codes,omitempty"`
+	Attempts      int   `json:"attempts"`
+	OnStatusCodes []int `json:"on_status_codes,omitempty"`
 }
 
 // StrategyConfig defines the routing strategy.
@@ -29,7 +29,7 @@ type Target struct {
 	Provider       string                 `json:"provider,omitempty"`
 	APIKey         string                 `json:"api_key,omitempty"`
 	OverrideParams map[string]interface{} `json:"override_params,omitempty"`
-	Weight         float64                `json:"weight,omitempty"` // For load balancing (0.0-1.0)
+	Weight         float64                `json:"weight,omitempty"`   // For load balancing (0.0-1.0)
 	Strategy       *StrategyConfig        `json:"strategy,omitempty"` // Nested strategy
 	Targets        []Target               `json:"targets,omitempty"`  // Nested targets
 	Retry          *RetryConfig           `json:"retry,omitempty"`    // Target-specific retry
@@ -60,7 +60,8 @@ func (b *ConfigBuilder) WithRetry(attempts int, statusCodes []int) *ConfigBuilde
 
 // WithDefaultRetry sets default retry configuration (3 attempts on 408, 429, 500, 502, 503, 504).
 func (b *ConfigBuilder) WithDefaultRetry() *ConfigBuilder {
-	return b.WithRetry(3, []int{408, 429, 500, 502, 503, 504})
+	const defaultRetryAttempts = 3
+	return b.WithRetry(defaultRetryAttempts, []int{408, 429, 500, 502, 503, 504})
 }
 
 // WithRequestTimeout sets request timeout in milliseconds.
@@ -82,19 +83,19 @@ func (b *ConfigBuilder) WithLoadBalanceStrategy() *ConfigBuilder {
 }
 
 // AddTarget adds a target to the configuration.
-func (b *ConfigBuilder) AddTarget(target Target) *ConfigBuilder {
-	b.config.Targets = append(b.config.Targets, target)
+func (b *ConfigBuilder) AddTarget(target *Target) *ConfigBuilder {
+	b.config.Targets = append(b.config.Targets, *target)
 	return b
 }
 
 // AddVirtualKeyTarget adds a simple virtual key target.
 func (b *ConfigBuilder) AddVirtualKeyTarget(virtualKey string) *ConfigBuilder {
-	return b.AddTarget(Target{VirtualKey: virtualKey})
+	return b.AddTarget(&Target{VirtualKey: virtualKey})
 }
 
 // AddProviderTarget adds a provider target with API key.
 func (b *ConfigBuilder) AddProviderTarget(provider, apiKey string) *ConfigBuilder {
-	return b.AddTarget(Target{
+	return b.AddTarget(&Target{
 		Provider: provider,
 		APIKey:   apiKey,
 	})
@@ -102,7 +103,7 @@ func (b *ConfigBuilder) AddProviderTarget(provider, apiKey string) *ConfigBuilde
 
 // AddWeightedTarget adds a target with weight (for load balancing).
 func (b *ConfigBuilder) AddWeightedTarget(virtualKey string, weight float64) *ConfigBuilder {
-	return b.AddTarget(Target{
+	return b.AddTarget(&Target{
 		VirtualKey: virtualKey,
 		Weight:     weight,
 	})
@@ -239,8 +240,8 @@ func (b *TargetBuilder) WithRetry(attempts int, statusCodes []int) *TargetBuilde
 }
 
 // Build returns the built target.
-func (b *TargetBuilder) Build() Target {
-	return *b.target
+func (b *TargetBuilder) Build() *Target {
+	return b.target
 }
 
 // Advanced configuration examples
@@ -268,9 +269,13 @@ func NewMultiProviderFallback() *ConfigBuilder {
 // NewCostOptimizedLoadBalance creates a load balance configuration optimized for cost.
 // Routes 80% to cheaper model, 20% to premium model.
 func NewCostOptimizedLoadBalance(cheapVirtualKey, premiumVirtualKey string) *ConfigBuilder {
+	const (
+		cheapWeight   = 0.8
+		premiumWeight = 0.2
+	)
 	return NewConfig().
 		WithLoadBalanceStrategy().
 		WithDefaultRetry().
-		AddWeightedTarget(cheapVirtualKey, 0.8).
-		AddWeightedTarget(premiumVirtualKey, 0.2)
+		AddWeightedTarget(cheapVirtualKey, cheapWeight).
+		AddWeightedTarget(premiumVirtualKey, premiumWeight)
 }

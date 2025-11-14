@@ -30,7 +30,7 @@ func main() {
 	)
 
 	opts1 := &portkeyai.RequestOptions{
-		TraceID: "user-session-12345",
+		TraceID:  "user-session-12345",
 		SpanName: "ml-question",
 	}
 
@@ -59,11 +59,11 @@ func main() {
 
 	opts2 := &portkeyai.RequestOptions{
 		Metadata: map[string]interface{}{
-			"user_id":       "user_789",
-			"session_id":    "session_456",
-			"environment":   "production",
-			"feature_flag":  "quantum_qa_v2",
-			"cost_center":   "research_team",
+			"user_id":      "user_789",
+			"session_id":   "session_456",
+			"environment":  "production",
+			"feature_flag": "quantum_qa_v2",
+			"cost_center":  "research_team",
 		},
 	}
 

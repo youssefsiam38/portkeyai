@@ -22,12 +22,12 @@ var (
 
 // ChatCompletionStream represents a streaming chat completion response.
 type ChatCompletionStream struct {
-	ctx        context.Context
-	reader     *bufio.Reader
-	response   *http.Response
+	ctx          context.Context
+	reader       *bufio.Reader
+	response     *http.Response
 	currentChunk *ChatCompletionChunk
-	err        error
-	closed     bool
+	err          error
+	closed       bool
 }
 
 // newChatCompletionStream creates a new chat completion stream from an HTTP response.
@@ -47,7 +47,7 @@ func (s *ChatCompletionStream) Recv() (*ChatCompletionChunk, error) {
 		return nil, ErrStreamClosed
 	}
 
-	// Check if context is cancelled
+	// Check if context is canceled
 	select {
 	case <-s.ctx.Done():
 		s.Close()
@@ -127,9 +127,9 @@ func (s *ChatCompletionStream) Close() error {
 
 // ChatCompletionAccumulator helps accumulate streaming chunks into complete messages.
 type ChatCompletionAccumulator struct {
-	chunks      []*ChatCompletionChunk
-	content     strings.Builder
-	toolCalls   map[int]*ToolCall
+	chunks       []*ChatCompletionChunk
+	content      strings.Builder
+	toolCalls    map[int]*ToolCall
 	finishReason string
 }
 

@@ -93,11 +93,11 @@ type ChatCompletionMessage struct {
 
 // ContentPart represents a part of message content (text or image).
 type ContentPart struct {
-	Type     string      `json:"type"` // "text", "image_url", "thinking", "redacted_thinking"
-	Text     string      `json:"text,omitempty"`
-	Thinking string      `json:"thinking,omitempty"`
-	Data     string      `json:"data,omitempty"`
-	ImageURL *ImageURL   `json:"image_url,omitempty"`
+	Type     string    `json:"type"` // "text", "image_url", "thinking", "redacted_thinking"
+	Text     string    `json:"text,omitempty"`
+	Thinking string    `json:"thinking,omitempty"`
+	Data     string    `json:"data,omitempty"`
+	ImageURL *ImageURL `json:"image_url,omitempty"`
 }
 
 // ImageURL represents an image URL in message content.
@@ -154,27 +154,27 @@ type StreamOptions struct {
 
 // ThinkingConfig configures thinking/reasoning mode.
 type ThinkingConfig struct {
-	Type         string `json:"type"`          // "enabled", "disabled"
+	Type         string `json:"type"` // "enabled", "disabled"
 	BudgetTokens *int   `json:"budget_tokens,omitempty"`
 }
 
 // ChatCompletionResponse represents a chat completion response.
 type ChatCompletionResponse struct {
-	ID                string                     `json:"id"`
-	Object            string                     `json:"object"` // "chat.completion"
-	Created           int64                      `json:"created"`
-	Model             string                     `json:"model"`
-	SystemFingerprint string                     `json:"system_fingerprint,omitempty"`
-	Choices           []ChatCompletionChoice     `json:"choices"`
-	Usage             *UsageInfo                 `json:"usage,omitempty"`
+	ID                string                 `json:"id"`
+	Object            string                 `json:"object"` // "chat.completion"
+	Created           int64                  `json:"created"`
+	Model             string                 `json:"model"`
+	SystemFingerprint string                 `json:"system_fingerprint,omitempty"`
+	Choices           []ChatCompletionChoice `json:"choices"`
+	Usage             *UsageInfo             `json:"usage,omitempty"`
 }
 
 // ChatCompletionChoice represents a completion choice.
 type ChatCompletionChoice struct {
-	Index        int                    `json:"index"`
-	Message      ChatCompletionMessage  `json:"message"`
-	FinishReason string                 `json:"finish_reason"` // "stop", "length", "tool_calls", "content_filter"
-	Logprobs     *LogprobsInfo          `json:"logprobs,omitempty"`
+	Index        int                   `json:"index"`
+	Message      ChatCompletionMessage `json:"message"`
+	FinishReason string                `json:"finish_reason"` // "stop", "length", "tool_calls", "content_filter"
+	Logprobs     *LogprobsInfo         `json:"logprobs,omitempty"`
 }
 
 // LogprobsInfo contains log probability information.
@@ -184,9 +184,9 @@ type LogprobsInfo struct {
 
 // TokenLogprob represents log probability information for a token.
 type TokenLogprob struct {
-	Token       string          `json:"token"`
-	Logprob     float64         `json:"logprob"`
-	Bytes       []int           `json:"bytes"`
+	Token       string           `json:"token"`
+	Logprob     float64          `json:"logprob"`
+	Bytes       []int            `json:"bytes"`
 	TopLogprobs []TopLogprobItem `json:"top_logprobs"`
 }
 
@@ -217,17 +217,17 @@ type ChatCompletionChunk struct {
 
 // ChatCompletionChunkChoice represents a streaming choice.
 type ChatCompletionChunkChoice struct {
-	Index        int                       `json:"index"`
+	Index        int                        `json:"index"`
 	Delta        ChatCompletionMessageDelta `json:"delta"`
-	FinishReason *string                   `json:"finish_reason"`
-	Logprobs     *LogprobsInfo             `json:"logprobs,omitempty"`
+	FinishReason *string                    `json:"finish_reason"`
+	Logprobs     *LogprobsInfo              `json:"logprobs,omitempty"`
 }
 
 // ChatCompletionMessageDelta represents a message delta in streaming.
 type ChatCompletionMessageDelta struct {
-	Role         string     `json:"role,omitempty"`
-	Content      string     `json:"content,omitempty"`
-	ToolCalls    []ToolCall `json:"tool_calls,omitempty"`
+	Role         string        `json:"role,omitempty"`
+	Content      string        `json:"content,omitempty"`
+	ToolCalls    []ToolCall    `json:"tool_calls,omitempty"`
 	FunctionCall *FunctionCall `json:"function_call,omitempty"`
 }
 
@@ -251,10 +251,10 @@ type EmbeddingRequest struct {
 
 // EmbeddingResponse represents an embeddings response.
 type EmbeddingResponse struct {
-	Object string            `json:"object"` // "list"
-	Data   []Embedding       `json:"data"`
-	Model  string            `json:"model"`
-	Usage  EmbeddingUsage    `json:"usage"`
+	Object string         `json:"object"` // "list"
+	Data   []Embedding    `json:"data"`
+	Model  string         `json:"model"`
+	Usage  EmbeddingUsage `json:"usage"`
 }
 
 // Embedding represents a single embedding.
